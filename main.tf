@@ -654,9 +654,11 @@ locals {
 
   # Null follows gitlab_enable_certmanager.
   ingress_configure_certmanager = coalesce(var.gitlab_ingress_configure_certmanager, var.gitlab_enable_certmanager)
-  # The chart creates an ACME Issuer, which needs the email, when cert-manager
-  # issues the Ingress or the Gateway API certificates.
-  certmanager_email_required = local.ingress_configure_certmanager || var.gitlab_gateway_api_configure_certmanager
+  # The chart creates an ACME Issuer when cert-manager issues the Ingress or
+  # the Gateway API certificates. The Ingress Issuer always needs the email.
+  # The Gateway API Issuer needs it from chart 10.0: chart 9 has no such Issuer
+  # up to 9.2 and makes its email optional later.
+  certmanager_email_required = local.ingress_configure_certmanager || (var.gitlab_gateway_api_configure_certmanager && local.helm_chart_major >= 10)
   # Null and blank both count as not set.
   certmanager_email = try(trimspace(var.certmanager_email), "") == "" ? "" : var.certmanager_email
 
@@ -845,7 +847,7 @@ resource "helm_release" "gitlab" {
     # versions this module supports.
     precondition {
       condition     = !local.certmanager_email_required || local.certmanager_email != ""
-      error_message = "certmanager_email is required when cert-manager issues the Ingress certificates (gitlab_ingress_configure_certmanager, which follows gitlab_enable_certmanager when null) or the Gateway API certificates (gitlab_gateway_api_configure_certmanager)."
+      error_message = "certmanager_email is required when cert-manager issues the Ingress certificates (gitlab_ingress_configure_certmanager, which follows gitlab_enable_certmanager when null) or, on helm_chart_version 10.0 or later, the Gateway API certificates (gitlab_gateway_api_configure_certmanager)."
     }
   }
 

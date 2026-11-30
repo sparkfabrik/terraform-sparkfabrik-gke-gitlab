@@ -200,7 +200,7 @@ run "certmanager_email_is_optional_without_certmanager" {
   }
 
   assert {
-    condition     = !can(yamldecode(helm_release.gitlab.values[0])["certmanager-issuer"])
+    condition     = !contains(keys(yamldecode(helm_release.gitlab.values[0])), "certmanager-issuer")
     error_message = "certmanager-issuer must be left out of the values when certmanager_email is null."
   }
 }
@@ -258,7 +258,7 @@ run "blank_certmanager_email_is_left_out_without_certmanager" {
   }
 
   assert {
-    condition     = !can(yamldecode(helm_release.gitlab.values[0])["certmanager-issuer"])
+    condition     = !contains(keys(yamldecode(helm_release.gitlab.values[0])), "certmanager-issuer")
     error_message = "certmanager-issuer must be left out of the values when certmanager_email is blank."
   }
 }
@@ -275,17 +275,35 @@ run "certmanager_email_is_required_with_an_external_certmanager" {
   expect_failures = [helm_release.gitlab]
 }
 
-# The chart's Gateway API Issuer needs the email too.
+# From chart 10.0 the chart's Gateway API Issuer needs the email too.
 run "certmanager_email_is_required_for_the_gateway_api_certificates" {
   command = plan
 
   variables {
+    helm_chart_version                       = "10.0.0"
     gitlab_enable_certmanager                = false
     gitlab_gateway_api_configure_certmanager = true
     certmanager_email                        = null
   }
 
   expect_failures = [helm_release.gitlab]
+}
+
+# Chart 9 creates the Gateway API Issuer without an email, or no Issuer at all.
+run "certmanager_email_is_optional_for_the_gateway_api_certificates_on_chart_9" {
+  command = plan
+
+  variables {
+    helm_chart_version                       = "9.11.17"
+    gitlab_enable_certmanager                = false
+    gitlab_gateway_api_configure_certmanager = true
+    certmanager_email                        = null
+  }
+
+  assert {
+    condition     = !contains(keys(yamldecode(helm_release.gitlab.values[0])), "certmanager-issuer")
+    error_message = "certmanager-issuer must be left out of the values when certmanager_email is null."
+  }
 }
 
 # NGINX Ingress controller replicas and PodDisruptionBudget

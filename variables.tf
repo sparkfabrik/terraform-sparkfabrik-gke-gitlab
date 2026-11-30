@@ -576,7 +576,7 @@ variable "gcp_existing_servicedesk_secret_name" {
 
 variable "certmanager_email" {
   type        = string
-  description = "Email used to retrieve SSL certificates from Let's Encrypt. Required when cert-manager issues the Ingress certificates (gitlab_ingress_configure_certmanager, which follows gitlab_enable_certmanager when null) or the Gateway API certificates (gitlab_gateway_api_configure_certmanager). Default to null."
+  description = "Email used to retrieve SSL certificates from Let's Encrypt. Required when cert-manager issues the Ingress certificates (gitlab_ingress_configure_certmanager, which follows gitlab_enable_certmanager when null) or, on helm_chart_version 10.0 or later, the Gateway API certificates (gitlab_gateway_api_configure_certmanager). Default to null."
   default     = null
 }
 
@@ -668,7 +668,7 @@ variable "gitlab_gateway_api_envoy_min_available" {
 
 variable "gitlab_gateway_api_configure_certmanager" {
   type        = bool
-  description = "Choose whether cert-manager issues the certificate used by the Gateway API listeners. It requires certmanager_email: chart 10 creates the ACME Issuer for these certificates also when gitlab_enable_gateway_api is false. Default to false."
+  description = "Choose whether cert-manager issues the certificate used by the Gateway API listeners. On helm_chart_version 10.0 or later it requires certmanager_email: the chart creates the ACME Issuer for these certificates also when gitlab_enable_gateway_api is false. Default to false."
   default     = false
 }
 
