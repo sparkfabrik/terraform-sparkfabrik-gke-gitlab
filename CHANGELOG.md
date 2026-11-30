@@ -12,6 +12,7 @@ project adheres to [Semantic Versioning](http://semver.org/).
 - `certmanager_email` is optional (default `null`). It stays required when `gitlab_ingress_configure_certmanager` (which follows `gitlab_enable_certmanager` when `null`) or `gitlab_gateway_api_configure_certmanager` is `true`.
 - `certmanager-issuer.email` is left out of the Helm values when `certmanager_email` is not set.
 - `global.ingress.tls.enabled` follows `gitlab_enable_ingress` instead of always being `true`. With `gitlab_enable_ingress = false` and `global.ingress.configureCertmanager` off, the chart no longer runs the hook Job that creates the self-signed `<release>-wildcard-tls` Secrets. Secrets it already created stay in the cluster.
+- The first apply after the upgrade updates the GitLab Helm release for deployments with `gitlab_enable_ingress = false`, also with unchanged inputs. The chart's migrations and shared-secrets Jobs run again.
 
 ## [3.0.0] - 2026-11-23
 
