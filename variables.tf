@@ -135,6 +135,30 @@ variable "redis_maxmemory_gb" {
   default     = 0.8
 }
 
+variable "redis_maintenance_policy" {
+  type = object({
+    day = string
+    start_time = object({
+      hours   = number
+      minutes = optional(number, 0)
+      seconds = optional(number, 0)
+      nanos   = optional(number, 0)
+    })
+  })
+  description = "Weekly maintenance window of the Redis instance: the day (MONDAY to SUNDAY) and the start time in UTC. The window lasts one hour. When null, Memorystore can run maintenance at any time. Default to null."
+  default     = null
+
+  validation {
+    condition     = var.redis_maintenance_policy == null || try(contains(["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"], var.redis_maintenance_policy.day), false)
+    error_message = "redis_maintenance_policy.day must be a day of the week in upper case, from MONDAY to SUNDAY."
+  }
+
+  validation {
+    condition     = var.redis_maintenance_policy == null || try(var.redis_maintenance_policy.start_time.hours >= 0 && var.redis_maintenance_policy.start_time.hours <= 23, false)
+    error_message = "redis_maintenance_policy.start_time.hours must be between 0 and 23."
+  }
+}
+
 ##################
 #  GCS SECTION   #
 ##################

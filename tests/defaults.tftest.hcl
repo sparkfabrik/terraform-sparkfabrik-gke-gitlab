@@ -355,3 +355,49 @@ run "nginx_min_available_is_not_checked_without_the_nginx_ingress" {
     gitlab_ingress_nginx_min_available = 2
   }
 }
+
+run "redis_has_no_maintenance_window_by_default" {
+  command = plan
+
+  assert {
+    condition     = length(google_redis_instance.gitlab.maintenance_policy) == 0
+    error_message = "The Redis instance must not set a maintenance policy by default."
+  }
+}
+
+run "redis_maintenance_window_is_set" {
+  command = plan
+
+  variables {
+    redis_maintenance_policy = {
+      day        = "MONDAY"
+      start_time = { hours = 4 }
+    }
+  }
+
+  assert {
+    condition     = google_redis_instance.gitlab.maintenance_policy[0].weekly_maintenance_window[0].day == "MONDAY"
+    error_message = "The Redis maintenance window must start on the configured day."
+  }
+
+  assert {
+    condition = (
+      google_redis_instance.gitlab.maintenance_policy[0].weekly_maintenance_window[0].start_time[0].hours == 4 &&
+      google_redis_instance.gitlab.maintenance_policy[0].weekly_maintenance_window[0].start_time[0].minutes == 0
+    )
+    error_message = "The Redis maintenance window must start at the configured time, with minutes defaulting to 0."
+  }
+}
+
+run "redis_maintenance_day_must_be_a_weekday_name" {
+  command = plan
+
+  variables {
+    redis_maintenance_policy = {
+      day        = "monday"
+      start_time = { hours = 4 }
+    }
+  }
+
+  expect_failures = [var.redis_maintenance_policy]
+}

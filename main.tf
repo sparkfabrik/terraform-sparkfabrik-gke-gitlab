@@ -263,6 +263,21 @@ resource "google_redis_instance" "gitlab" {
     "maxmemory-gb" = var.redis_maxmemory_gb
   }
 
+  dynamic "maintenance_policy" {
+    for_each = var.redis_maintenance_policy == null ? [] : [var.redis_maintenance_policy]
+    content {
+      weekly_maintenance_window {
+        day = maintenance_policy.value.day
+        start_time {
+          hours   = maintenance_policy.value.start_time.hours
+          minutes = maintenance_policy.value.start_time.minutes
+          seconds = maintenance_policy.value.start_time.seconds
+          nanos   = maintenance_policy.value.start_time.nanos
+        }
+      }
+    }
+  }
+
   depends_on = [module.project_services.project_id]
 }
 

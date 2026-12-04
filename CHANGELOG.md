@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this
 project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `redis_maintenance_policy` variable (default `null`) setting the weekly maintenance window of the Memorystore Redis instance.
+
 ## [3.1.0] - 2026-11-30
 
 ### Changed

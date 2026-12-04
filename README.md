@@ -207,6 +207,7 @@ Then perform the following commands on the root folder:
 | postgresql\_tier | (Required) The machine type to use.Postgres supports only shared-core machine types, and custom machine types such as db-custom-2-13312 | `string` | `"db-custom-2-8192"` | no |
 | postgresql\_version | The PostgreSQL version to use. It must match the GitLab version installed by helm\_chart\_version: GitLab 18.x requires PostgreSQL 16.5 or later, GitLab 19.x requires PostgreSQL 17. Raising the version upgrades the Cloud SQL instance in place and cannot be undone. | `string` | `"POSTGRES_16"` | no |
 | project\_id | GCP Project to deploy resources | `string` | n/a | yes |
+| redis\_maintenance\_policy | Weekly maintenance window of the Redis instance: the day (MONDAY to SUNDAY) and the start time in UTC. The window lasts one hour. When null, Memorystore can run maintenance at any time. Default to null. | <pre>object({<br>    day = string<br>    start_time = object({<br>      hours   = number<br>      minutes = optional(number, 0)<br>      seconds = optional(number, 0)<br>      nanos   = optional(number, 0)<br>    })<br>  })</pre> | `null` | no |
 | redis\_maxmemory\_gb | Set a Max memory usage limit for Redis specified in GiB. | `number` | `0.8` | no |
 | redis\_size | Redis memory size in GiB. | `number` | `1` | no |
 | redis\_tier | The service tier of the instance. Must be one of these values BASIC and STANDARD\_HA | `string` | `"STANDARD_HA"` | no |
