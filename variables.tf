@@ -249,6 +249,12 @@ variable "gke_enable_private_nodes" {
   default     = true
 }
 
+variable "gke_dns_allow_external_traffic" {
+  type        = bool
+  description = "Whether clients outside the VPC can reach the GKE DNS endpoint of the control plane. IAM container.clusters.connect still applies, and Kubernetes tokens stay rejected there. Default to null, which leaves the cluster setting unchanged."
+  default     = null
+}
+
 variable "gke_node_pool_enable_private_nodes" {
   type        = bool
   description = "Override `enable_private_nodes` for the default GitLab node pool. When null the pool inherits the cluster-level `gke_enable_private_nodes`. Set to false to give this pool ephemeral (public) external IPs, or true to force private nodes."

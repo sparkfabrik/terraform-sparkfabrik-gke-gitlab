@@ -156,6 +156,7 @@ Then perform the following commands on the root folder:
 | gke\_disk\_replication | Setup replication type for disk persistent volune. Possible values none or regional-pd. Default to none. | `string` | `"none"` | no |
 | gke\_disk\_size\_gb | Define the size of the disk of the cluster. Default 100 | `number` | `100` | no |
 | gke\_disk\_type | Define the type of the disk of the cluster. Default pd-balanced | `string` | `"pd-balanced"` | no |
+| gke\_dns\_allow\_external\_traffic | Whether clients outside the VPC can reach the GKE DNS endpoint of the control plane. IAM container.clusters.connect still applies, and Kubernetes tokens stay rejected there. Default to null, which leaves the cluster setting unchanged. | `bool` | `null` | no |
 | gke\_enable\_backup\_agent | Whether Backup for GKE agent is enabled for this cluster. | `bool` | `false` | no |
 | gke\_enable\_cloudrun | Enable Google Cloudrun on GKE Cluster. Default false | `bool` | `false` | no |
 | gke\_enable\_image\_stream | Google Container File System (gcfs) has to be enabled for image streaming to be active. Needs image\_type to be set to COS\_CONTAINERD. | `bool` | `false` | no |

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this
 project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `gke_dns_allow_external_traffic` variable (default `null`) letting clients outside the VPC reach the GKE DNS endpoint of the control plane.
+
 ## [3.1.1] - 2026-12-04
 
 ### Added
