@@ -386,6 +386,7 @@ module "gke" {
   add_master_webhook_firewall_rules = var.gke_add_master_webhook_firewall_rules
   enable_private_endpoint           = false
   enable_private_nodes              = var.gke_enable_private_nodes
+  dns_allow_external_traffic        = var.gke_dns_allow_external_traffic
   master_ipv4_cidr_block            = var.gke_master_ipv4_cidr_block
   release_channel                   = "STABLE"
   gateway_api_channel               = var.gke_gateway_api_channel
