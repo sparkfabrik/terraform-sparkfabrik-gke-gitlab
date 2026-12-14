@@ -10,7 +10,6 @@ project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 
 - `gke_enable_secret_sync` variable (default `false`) enabling the GKE Secret Sync add-on, which syncs Secret Manager secrets into Kubernetes Secrets.
-- `gke_dns_allow_external_traffic` variable (default `null`) allowing traffic from outside Google Cloud on the DNS-based endpoint of the GKE control plane.
 - [UPGRADING.md](UPGRADING.md) with the steps to upgrade from 3.x to 4.0.0.
 
 ### Changed
@@ -29,6 +28,12 @@ project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - `gitlab_log_level` accepts its empty default, which keeps the chart's log level. Callers that left it unset no longer fail validation.
+
+## [3.2.0] - 2026-12-14
+
+### Added
+
+- `gke_dns_allow_external_traffic` variable (default `null`) allowing traffic from outside Google Cloud on the DNS-based endpoint of the GKE control plane.
 
 ## [3.1.1] - 2026-12-04
 
