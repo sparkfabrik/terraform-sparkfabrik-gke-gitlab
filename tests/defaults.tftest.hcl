@@ -29,7 +29,6 @@ variables {
   project_id        = "test-project"
   certmanager_email = "test@example.com"
   domain            = "example.com"
-  gitlab_log_level  = "info"
 }
 
 # Default inputs keep the NGINX Ingress path and create no Gateway resource.
@@ -402,12 +401,9 @@ run "redis_maintenance_day_must_be_a_weekday_name" {
   expect_failures = [var.redis_maintenance_policy]
 }
 
+# The file-level variables leave gitlab_log_level unset, so this run uses its default.
 run "log_level_is_left_to_the_chart_by_default" {
   command = apply
-
-  variables {
-    gitlab_log_level = ""
-  }
 
   assert {
     condition     = !contains(keys(yamldecode(helm_release.gitlab.values[0]).global.extraEnv), "GITLAB_LOG_LEVEL")
