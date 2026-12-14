@@ -2,8 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](http://keepachangelog.com/) and this
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/) and this
 project adheres to [Semantic Versioning](http://semver.org/).
+
+## [Unreleased]
 
 ## [4.0.0] - 2026-12-14
 
@@ -146,13 +148,13 @@ project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- Fix - refs https://gitlab.sparkfabrik.com/sparkfabrik-innovation-team/board/-/work_items/4574: make the gitlab-exporter database probes actually connect over mTLS, fixing two defects in the 2.34.1 attempt. First, mounting the client certificate at `/etc/gitlab/postgres/ssl` nested it inside the chart's read-only `/etc/gitlab` mount (the `gitlab-exporter-secrets` emptyDir), so kubelet could not create the mountpoint and the container crash-looped with "read-only file system"; the certificate is now mounted at the non-nested `/etc/postgresql/ssl`. Second, the chart's shared `postgresql-ssl-secrets` volume renders the private key as mode 0660 (group write), which libpq rejects ("private key file has group or world access"), so the exporter now uses its own volume built from the mTLS secret with `defaultMode: 0440` (group read only), which libpq accepts and the uid/gid 1000 process can read. The exporter's `PGSSLCERT`, `PGSSLKEY`, and `PGSSLROOTCERT` point at the new path, overriding the `global.extraEnv` defaults that target `/etc/gitlab/postgres/ssl` for the Rails apps. Verified live: with these changes the exporter starts and the database probers connect to Cloud SQL over mTLS with no `pg_hba` or private-key permission error.
+- Fix - refs platform/#4574: make the gitlab-exporter database probes actually connect over mTLS, fixing two defects in the 2.34.1 attempt. First, mounting the client certificate at `/etc/gitlab/postgres/ssl` nested it inside the chart's read-only `/etc/gitlab` mount (the `gitlab-exporter-secrets` emptyDir), so kubelet could not create the mountpoint and the container crash-looped with "read-only file system"; the certificate is now mounted at the non-nested `/etc/postgresql/ssl`. Second, the chart's shared `postgresql-ssl-secrets` volume renders the private key as mode 0660 (group write), which libpq rejects ("private key file has group or world access"), so the exporter now uses its own volume built from the mTLS secret with `defaultMode: 0440` (group read only), which libpq accepts and the uid/gid 1000 process can read. The exporter's `PGSSLCERT`, `PGSSLKEY`, and `PGSSLROOTCERT` point at the new path, overriding the `global.extraEnv` defaults that target `/etc/gitlab/postgres/ssl` for the Rails apps. Verified live: with these changes the exporter starts and the database probers connect to Cloud SQL over mTLS with no `pg_hba` or private-key permission error.
 
 ## [2.34.1] - 2026-07-01
 
 ### Fixed
 
-- Fix - refs https://gitlab.sparkfabrik.com/sparkfabrik-innovation-team/board/-/work_items/4574: enable SSL (mTLS) for the gitlab-exporter database connection. Mount the `postgresql-ssl-secrets` volume into the exporter's main container at `/etc/gitlab/postgres/ssl` and set `PGSSLMODE=verify-ca`, so its Postgres probes work against a Cloud SQL instance that requires a client certificate. Only applied when the exporter is enabled (`gitab_enable_prom_exporter`).
+- Fix - refs platform/#4574: enable SSL (mTLS) for the gitlab-exporter database connection. Mount the `postgresql-ssl-secrets` volume into the exporter's main container at `/etc/gitlab/postgres/ssl` and set `PGSSLMODE=verify-ca`, so its Postgres probes work against a Cloud SQL instance that requires a client certificate. Only applied when the exporter is enabled (`gitab_enable_prom_exporter`).
 
 ## [2.34.0] - 2026-06-30
 
@@ -167,19 +169,19 @@ project adheres to [Semantic Versioning](http://semver.org/).
 - Feature - refs sparkfabrik-innovation-team/board#4564: add `gke_monitoring_enable_managed_prometheus` variable to enable Google Managed Service for Prometheus managed collection on the cluster.
 - Feature - refs platform/#2564: add `ssl-reject-handshake` nginx ingress configuration option.
 
-## [0.5.2](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/compare/v0.5.1...v0.5.2) (2021-04-23)
+## [0.5.2] - 2021-04-23
 
 ### Bug Fixes
 
 - update project services to 10.x ([#79](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/79)) ([0900ee8](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/0900ee8faf89a5091bcdc59ede2f6774d370001e))
 
-## [0.5.1](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/compare/v0.5.0...v0.5.1) (2021-04-05)
+## [0.5.1] - 2021-04-05
 
 ### Bug Fixes
 
 - Allow cleanup of buckets even if there are objects in them ([#72](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/72)) ([cad73dd](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/cad73ddda1e69504ac51fa757cd1bc95621c0645))
 
-## [0.5.0](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/compare/v0.4.0...v0.5.0) (2021-03-22)
+## [0.5.0] - 2021-03-22
 
 ### ⚠ BREAKING CHANGES
 
@@ -196,26 +198,26 @@ project adheres to [Semantic Versioning](http://semver.org/).
 - Updating the project services and gke module versions. ([#61](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/61)) ([5e2f645](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/5e2f64573419dd31bf246c9fb90ff7f33d194a8e))
 - Upgrade minimum Google provider version to 3.39.0 ([#64](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/64)) ([1ed4fd4](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/1ed4fd49075978dbb97683b7e534defcc2200956))
 
-## [0.4.0](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/compare/v0.3.1...v0.4.0) (2020-08-28)
+## [0.4.0] - 2020-08-28
 
 ### Features
 
 - Broaden oauth scope to cloud-platform ([#56](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/56)) ([6eea966](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/6eea966f4ea4d5de2b5570f908ec756361ef8bcd))
 
-### [0.3.1](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/compare/v0.3.0...v0.3.1) (2020-08-13)
+## [0.3.1] - 2020-08-13
 
 ### Bug Fixes
 
 - Fixed typo in values.yaml.tpl which prevented cache from working on GCS. ([#52](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/52)) ([ba4d0df](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/ba4d0df929627c75d76d7da1ad33f165b7d1a8a9))
 - Update to enable working with v4.2.4 of GitLab Helm Chart ([#55](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/55)) ([8dfded6](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/8dfded6d6c9fd507740ce3968614f46fa10e4454))
 
-## [0.3.0](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/compare/v0.2.0...v0.3.0) (2020-07-16)
+## [0.3.0] - 2020-07-16
 
 ### Features
 
 - Expose the K8s cluster info as outputs ([#50](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/50)) ([1ea4e88](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/1ea4e882d13b800ca213b89a27a134efc28d4afe))
 
-## [0.2.0](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/compare/v0.1.1...v0.2.0) (2020-06-27)
+## [0.2.0] - 2020-06-27
 
 ### Features
 
@@ -226,12 +228,36 @@ project adheres to [Semantic Versioning](http://semver.org/).
 - Switch to helm3 and add tests ([#46](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/46)) ([6f4b9f7](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/6f4b9f745c3f5a51e018b47d1ade7f9d32c36630))
 - terraform fmt, and fixing tf 0.12 warnings ([#42](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/issues/42)) ([c3dd306](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/c3dd306bb46ed92cfac24be0ad7e680ae769f6dd))
 
-### [0.1.1](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/compare/v0.1.0...v0.1.1) (2020-05-20)
+## [0.1.1] - 2020-05-20
 
 ### Bug Fixes
 
 - Switch to using module for service activation and ensure ordering. ([ef2a316](https://www.github.com/terraform-google-modules/terraform-google-gke-gitlab/commit/ef2a3166a2746e6544c3c33f5aba7a19d5034765))
 
-## [v0.1.0](https://github.com/terraform-google-modules/terraform-google-gke-gitlab/releases/tag/v0.1.0) - 2020-05-15
+## [0.1.0] - 2020-05-15
 
 This is the initial module release.
+
+[Unreleased]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v4.0.0...master
+[4.0.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v3.2.0...v4.0.0
+[3.2.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v3.1.1...v3.2.0
+[3.1.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v3.1.0...v3.1.1
+[3.1.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v3.0.0...v3.1.0
+[3.0.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.37.0...v3.0.0
+[2.37.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.36.0...v2.37.0
+[2.36.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.35.1...v2.36.0
+[2.35.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.35.0...v2.35.1
+[2.35.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.34.2...v2.35.0
+[2.34.2]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.34.1...v2.34.2
+[2.34.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.34.0...v2.34.1
+[2.34.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.33.0...v2.34.0
+[2.33.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.5.2...v2.33.0
+[0.5.2]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.3.1...v0.4.0
+[0.3.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/releases/tag/v0.1.0
