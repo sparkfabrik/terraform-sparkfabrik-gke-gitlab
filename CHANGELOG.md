@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this
 project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `gke_enable_secret_sync` variable (default `false`) enabling the GKE Secret Sync add-on, which syncs Secret Manager secrets into Kubernetes Secrets.
+
+### Changed
+
+- **Breaking:** The `google` and `google-beta` providers must be version 7.17.0 or later, before 8.0.0.
+- The GKE module `terraform-google-modules/kubernetes-engine` `beta-private-cluster` is updated from 37.x to 44.2.x.
+- The `terraform-google-modules/project-factory` `project_services` module is updated from 17.1.x to 18.1.x.
+
+### Removed
+
+- **Breaking:** `gke_enable_istio_addon` and `gke_istio_auth` variables, as the GKE Istio add-on is no longer supported by the GKE module.
+
 ## [3.1.1] - 2026-12-04
 
 ### Added

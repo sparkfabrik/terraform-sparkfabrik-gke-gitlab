@@ -441,16 +441,10 @@ variable "gke_monitoring_enabled_components" {
   default     = ["SYSTEM_COMPONENTS"]
 }
 
-variable "gke_enable_istio_addon" {
+variable "gke_enable_secret_sync" {
   type        = bool
-  description = "Enable Istio addon"
+  description = "Whether the GKE Secret Sync add-on is enabled on the cluster. It syncs Secret Manager secrets into Kubernetes Secrets."
   default     = false
-}
-
-variable "gke_istio_auth" {
-  type        = string
-  description = "The authentication type between services in Istio"
-  default     = "AUTH_MUTUAL_TLS"
 }
 
 variable "gke_sc_gitlab_backup_disk" {
