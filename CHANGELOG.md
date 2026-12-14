@@ -235,3 +235,17 @@ project adheres to [Semantic Versioning](http://semver.org/).
 ## [v0.1.0](https://github.com/terraform-google-modules/terraform-google-gke-gitlab/releases/tag/v0.1.0) - 2020-05-15
 
 This is the initial module release.
+
+[4.0.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v3.2.0...v4.0.0
+[3.2.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v3.1.1...v3.2.0
+[3.1.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v3.1.0...v3.1.1
+[3.1.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v3.0.0...v3.1.0
+[3.0.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.37.0...v3.0.0
+[2.37.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.36.0...v2.37.0
+[2.36.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.35.1...v2.36.0
+[2.35.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.35.0...v2.35.1
+[2.35.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.34.2...v2.35.0
+[2.34.2]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.34.1...v2.34.2
+[2.34.1]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.34.0...v2.34.1
+[2.34.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.33.0...v2.34.0
+[2.33.0]: https://github.com/sparkfabrik/terraform-sparkfabrik-gke-gitlab/compare/v2.32.0...v2.33.0
