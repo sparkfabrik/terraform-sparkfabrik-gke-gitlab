@@ -13,9 +13,11 @@ project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- **Breaking:** `hashicorp/google` and `hashicorp/google-beta` provider requirement from `>= 6.38.0, < 7.0.0` to `>= 7.17.0, < 8.0.0`. Update the root module constraints and run `terraform init -upgrade`.
-- `terraform-google-modules/kubernetes-engine` `beta-private-cluster` module from `~> 37.0` to `~> 44.3`.
-- `terraform-google-modules/project-factory` `project_services` module from `~> 17.1.0` to `~> 18.1`.
+- **Breaking:** `hashicorp/google` and `hashicorp/google-beta` provider requirement from `>= 6.38.0, < 7.0.0` to `>= 7.39.0, < 9.0.0`. Update the root module constraints and run `terraform init -upgrade`.
+- **Breaking:** `hashicorp/kubernetes` provider requirement from `~> 2.10` to `>= 3.0, < 4`. Update the root module constraint and run `terraform init -upgrade`.
+- `terraform-google-modules/kubernetes-engine` `beta-private-cluster` module from `~> 37.0` to `~> 47.1`.
+- `terraform-google-modules/project-factory` `project_services` module from `~> 17.1.0` to `~> 18.4`.
+- `terraform-google-modules/cloud-nat` module from `~> 5.4.0` to `~> 7.1`.
 - The first apply after the upgrade updates the cluster node service account in place, setting its description and its display name to its account ID. With `gke_monitoring_enable_managed_prometheus = true` it also updates the cluster in place, adding auto-monitoring with scope `NONE`, which keeps auto-monitoring off. Nothing is replaced.
 
 ### Removed

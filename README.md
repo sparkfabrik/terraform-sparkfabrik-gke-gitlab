@@ -248,7 +248,8 @@ The [project factory](https://github.com/terraform-google-modules/terraform-goog
 ### Software Dependencies
 ### Terraform
 - [Terraform](https://www.terraform.io/downloads.html) 1.4 or later
-- [terraform-provider-google](https://github.com/terraform-providers/terraform-provider-google) plugin v7.17.0 or later, before v8
+- [terraform-provider-google](https://github.com/terraform-providers/terraform-provider-google) plugin v7.39.0 or later, before v9
+- [terraform-provider-kubernetes](https://github.com/hashicorp/terraform-provider-kubernetes) plugin v3.0 or later, before v4
 
 ### Configure a Service Account
 In order to execute this module you must have a Service Account with the
