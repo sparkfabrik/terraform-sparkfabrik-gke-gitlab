@@ -707,6 +707,12 @@ variable "gke_gateway_api_channel" {
   }
 }
 
+variable "gke_dns_allow_external_traffic" {
+  type        = bool
+  description = "Allow traffic from outside Google Cloud on the DNS-based endpoint of the GKE control plane. Clients still need IAM permissions on the cluster. Default to null, which leaves the cluster setting unchanged."
+  default     = null
+}
+
 variable "gitlab_enable_gateway_certificate" {
   type        = bool
   description = "Choose whether to create the regional Certificate Manager certificates used by the GKE Gateway: one certificate and one DNS authorization per GitLab host. Create the records in the gitlab_gateway_certificate_dns_records output so the certificates become active. It can be enabled while the NGINX Ingress still serves traffic. Default to false."
