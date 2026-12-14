@@ -2,9 +2,9 @@
 
 ## From 3.x to 4.0.0
 
-Version 4.0.0 moves the module to the google provider v7 or v8 and the kubernetes provider v3. It also moves the upstream GKE module from 37.x to 47.1. With unchanged inputs, the upgrade updates two resources in place and destroys or replaces nothing.
+Version 4.0.0 moves the module to the google provider v7 or v8 and the kubernetes provider v3. It also moves the upstream GKE module from 37.x to 47.1. With unchanged inputs, the upgrade updates the cluster node service account in place and, depending on your inputs, the cluster in place. On the deployment checked below, it destroyed or replaced nothing.
 
-The steps below were checked with `terraform plan` on an existing production deployment of this module, using google `7.46.2` and kubernetes `3.6.0`.
+The steps below were checked with `terraform plan` on an existing production deployment of this module with managed Prometheus on, using google `7.46.2` and kubernetes `3.6.0`. With google v8 (`8.12.0`) the module validates and its tests pass, but no plan was run against a real cluster.
 
 ### 1. Raise the provider pins in your root module
 
@@ -39,7 +39,8 @@ The module itself needs Terraform 1.4 or later. Raise your root's `required_vers
 
 1. Delete the `provider "registry.terraform.io/hashicorp/google"`, `provider "registry.terraform.io/hashicorp/google-beta"` and `provider "registry.terraform.io/hashicorp/kubernetes"` blocks from `.terraform.lock.hcl`.
 2. Run `terraform init` without `-upgrade`. Terraform picks the newest allowed versions of those three providers and keeps every other provider at its locked version.
-3. Commit the updated lock file.
+3. `terraform init` records the package checksums (`h1:`) of your own platform only. If your team or CI runs Terraform on other platforms, add theirs, for example `terraform providers lock -platform=linux_amd64 -platform=linux_arm64 hashicorp/google hashicorp/google-beta hashicorp/kubernetes`.
+4. Commit the updated lock file.
 
 ### 3. Remove the Istio inputs
 
@@ -47,9 +48,9 @@ Remove `gke_enable_istio_addon` and `gke_istio_auth` from the module call. The u
 
 ### 4. Review the expected plan
 
-With unchanged inputs, the plan updates two resources of this module in place and destroys or replaces nothing:
+With unchanged inputs, the plan updates up to two resources of this module in place. On the checked deployment it destroyed or replaced nothing:
 
-- **The GKE cluster.** With `gke_monitoring_enable_managed_prometheus = true`, the plan adds `auto_monitoring_config { scope = "NONE" }`. The upstream module adds this block whenever managed Prometheus is on, and `NONE` keeps auto-monitoring off, as before. The plan can also show `resource_manager_tags = {}` under `node_pool_auto_config`. The upstream module passes no tags, and the provider plans that as an empty map. No tags are added or removed. These tags apply only to node pools that the cluster autoscaler creates later.
+- **The GKE cluster.** With `gke_monitoring_enable_managed_prometheus = true`, the plan adds `auto_monitoring_config { scope = "NONE" }`. The upstream module adds this block whenever managed Prometheus is on, and `NONE` keeps auto-monitoring off, as before. When the cluster has a `node_pool_auto_config` block, the plan can also show `resource_manager_tags = {}` under it. The upstream module passes no tags, and the provider plans that as an empty map. No tags are added or removed. These tags apply only to node pools that the cluster autoscaler creates later.
 - **The cluster node service account.** The plan adds a `description` and sets `display_name` to the account ID. Only these labels change: the email, the IAM bindings and the nodes that use the account stay the same.
 
 GKE runs one operation at a time on a cluster. While the cluster update runs, which can take a few minutes, other cluster operations such as upgrades wait. After the apply, a new plan can show the `resource_manager_tags = {}` line again, because the provider reads an empty tag map back as null. Applying it again sends the same empty tag map to GKE.

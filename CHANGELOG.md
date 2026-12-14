@@ -19,7 +19,7 @@ project adheres to [Semantic Versioning](http://semver.org/).
 - `terraform-google-modules/kubernetes-engine` `beta-private-cluster` module from `~> 37.0` to `~> 47.1`.
 - `terraform-google-modules/project-factory` `project_services` module from `~> 17.1.0` to `~> 18.4`.
 - `terraform-google-modules/cloud-nat` module from `~> 5.4.0` to `~> 7.1`.
-- The first apply after the upgrade updates the cluster node service account in place, setting its description and its display name to its account ID. With `gke_monitoring_enable_managed_prometheus = true` it also updates the cluster in place, adding auto-monitoring with scope `NONE`, which keeps auto-monitoring off. Nothing is replaced.
+- The first apply after the upgrade updates the cluster node service account in place, setting its description and its display name to its account ID. Depending on the inputs it also updates the cluster in place: with `gke_monitoring_enable_managed_prometheus = true` it adds auto-monitoring with scope `NONE`, which keeps auto-monitoring off, and with a `node_pool_auto_config` block it sets an empty `resource_manager_tags` map. The deployment checked with google 7.46.2 had nothing replaced or destroyed.
 
 ### Removed
 
