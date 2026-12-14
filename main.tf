@@ -389,6 +389,7 @@ module "gke" {
   master_ipv4_cidr_block            = var.gke_master_ipv4_cidr_block
   release_channel                   = "STABLE"
   gateway_api_channel               = var.gke_gateway_api_channel
+  dns_allow_external_traffic        = var.gke_dns_allow_external_traffic
   maintenance_start_time            = var.gke_maintenance_start_time
   maintenance_end_time              = var.gke_maintenance_end_time
   maintenance_recurrence            = var.gke_maintenance_recurrence

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this
 project adheres to [Semantic Versioning](http://semver.org/).
 
+## [3.2.0] - 2026-12-14
+
+### Added
+
+- `gke_dns_allow_external_traffic` variable (default `null`) allowing traffic from outside Google Cloud on the DNS-based endpoint of the GKE control plane.
+
 ## [3.1.1] - 2026-12-04
 
 ### Added
