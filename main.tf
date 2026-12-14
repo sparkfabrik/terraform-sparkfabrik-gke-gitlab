@@ -75,7 +75,7 @@ resource "random_id" "postgres_suffix" {
 # Services
 module "project_services" {
   source  = "terraform-google-modules/project-factory/google//modules/project_services"
-  version = "~> 18.1.0"
+  version = "~> 18.1"
 
   project_id                  = var.project_id
   disable_services_on_destroy = false
@@ -369,7 +369,7 @@ resource "google_storage_bucket_iam_binding" "gitlab_bucket_iam_binding_admin" {
 # GKE Cluster
 module "gke" {
   source  = "terraform-google-modules/kubernetes-engine/google//modules/beta-private-cluster"
-  version = "~> 44.2.0"
+  version = "~> 44.3"
 
   # Create an implicit dependency on service activation
   project_id = module.project_services.project_id

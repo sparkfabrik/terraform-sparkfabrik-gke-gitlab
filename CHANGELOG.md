@@ -13,13 +13,14 @@ project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- **Breaking:** The `google` and `google-beta` providers must be version 7.17.0 or later, before 8.0.0.
-- The GKE module `terraform-google-modules/kubernetes-engine` `beta-private-cluster` is updated from 37.x to 44.2.x.
-- The `terraform-google-modules/project-factory` `project_services` module is updated from 17.1.x to 18.1.x.
+- **Breaking:** `hashicorp/google` and `hashicorp/google-beta` provider requirement from `>= 6.38.0, < 7.0.0` to `>= 7.17.0, < 8.0.0`. Update the root module constraints and run `terraform init -upgrade`.
+- `terraform-google-modules/kubernetes-engine` `beta-private-cluster` module from `~> 37.0` to `~> 44.3`.
+- `terraform-google-modules/project-factory` `project_services` module from `~> 17.1.0` to `~> 18.1`.
+- The first apply after the upgrade updates the cluster node service account in place, setting its description and its display name to its account ID. With `gke_monitoring_enable_managed_prometheus = true` it also updates the cluster in place, adding auto-monitoring with scope `NONE`, which keeps auto-monitoring off. Nothing is replaced.
 
 ### Removed
 
-- **Breaking:** `gke_enable_istio_addon` and `gke_istio_auth` variables, as the GKE Istio add-on is no longer supported by the GKE module.
+- **Breaking:** `gke_enable_istio_addon` and `gke_istio_auth` variables, because the GKE module no longer supports the Istio add-on. Remove them from the module call.
 
 ## [3.1.1] - 2026-12-04
 
