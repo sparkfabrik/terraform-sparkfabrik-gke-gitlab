@@ -27,6 +27,8 @@ Then perform the following commands on the root folder:
 - `terraform apply` to apply the infrastructure build
 - `terraform destroy` to destroy the built infrastructure
 
+To upgrade from 3.x to 4.0.0, follow [UPGRADING.md](UPGRADING.md).
+
 
  <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 ## Inputs
