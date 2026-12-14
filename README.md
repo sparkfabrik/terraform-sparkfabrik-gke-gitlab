@@ -121,7 +121,7 @@ To upgrade from 3.x to 4.0.0, follow [UPGRADING.md](UPGRADING.md).
 | gitlab\_kas\_hostname | Gitlab custom hostname KAS. If set, this hostname is used with domain set in domain variable (i.e. my\_kas\_hostname.example.com) | `string` | `""` | no |
 | gitlab\_kas\_request\_cpu | CPU request for the Gitlab Kas container (e.g., 300m or 1). Leave null to keep the chart default. | `string` | `null` | no |
 | gitlab\_kas\_request\_mem | Memory request for the Gitlab Kas container (e.g., 2.5G or 3Gi). Leave null to keep the chart default. | `string` | `null` | no |
-| gitlab\_log\_level | Override the minimum log level for GitLab loggers. Valid values are either a value of 0 to 5, or the name of the log level | `string` | `""` | no |
+| gitlab\_log\_level | Override the minimum log level for GitLab loggers. Valid values are either a value of 0 to 5, or the name of the log level. Default to an empty string, which keeps the chart's log level. | `string` | `""` | no |
 | gitlab\_monitoring\_allowed\_cidrs | Set the list of the allowed CIDRs for the Gitlab monitoring paths (readiness, liveness and metrics). | `list(string)` | `[]` | no |
 | gitlab\_monitoring\_restrict\_to\_pod\_subnet | Restricrt access to the Gitlab monitoring paths (readiness, liveness and metrics) to the pod cidr. If you specify the 'gitlab\_monitoring\_allowed\_cidrs' list, the pod subnet will be automatically added to the list to grant access to the probes. | `bool` | `true` | no |
 | gitlab\_namespace | Setup  the Kubernetes Namespace where to install gitlab | `string` | `"gitlab"` | no |

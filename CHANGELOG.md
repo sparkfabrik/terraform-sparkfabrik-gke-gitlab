@@ -25,6 +25,10 @@ project adheres to [Semantic Versioning](http://semver.org/).
 
 - **Breaking:** `gke_enable_istio_addon` and `gke_istio_auth` variables, because the GKE module no longer supports the Istio add-on. Remove them from the module call, see [UPGRADING.md](UPGRADING.md).
 
+### Fixed
+
+- `gitlab_log_level` accepts its empty default, which keeps the chart's log level. Callers that left it unset no longer fail validation.
+
 ## [3.1.1] - 2026-12-04
 
 ### Added
