@@ -5,11 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this
 project adheres to [Semantic Versioning](http://semver.org/).
 
-## [3.2.0] - 2026-12-14
+## [4.0.0] - 2026-12-14
 
 ### Added
 
+- `gke_enable_secret_sync` variable (default `false`) enabling the GKE Secret Sync add-on, which syncs Secret Manager secrets into Kubernetes Secrets.
 - `gke_dns_allow_external_traffic` variable (default `null`) allowing traffic from outside Google Cloud on the DNS-based endpoint of the GKE control plane.
+- [UPGRADING.md](UPGRADING.md) with the steps to upgrade from 3.x to 4.0.0.
+
+### Changed
+
+- **Breaking:** `hashicorp/google` and `hashicorp/google-beta` provider requirement from `>= 6.38.0, < 7.0.0` to `>= 7.39.0, < 9.0.0`. Update the root module constraints as described in [UPGRADING.md](UPGRADING.md).
+- **Breaking:** `hashicorp/kubernetes` provider requirement from `~> 2.10` to `>= 3.0, < 4`. Update the root module constraint as described in [UPGRADING.md](UPGRADING.md).
+- `terraform-google-modules/kubernetes-engine` `beta-private-cluster` module from `~> 37.0` to `~> 47.1`.
+- `terraform-google-modules/project-factory` `project_services` module from `~> 17.1.0` to `~> 18.4`.
+- `terraform-google-modules/cloud-nat` module from `~> 5.4.0` to `~> 7.1`.
+- The first apply after the upgrade updates the cluster node service account in place, setting its description and its display name to its account ID. Depending on the inputs it also updates the cluster in place: with `gke_monitoring_enable_managed_prometheus = true` it adds auto-monitoring with scope `NONE`, which keeps auto-monitoring off, and with a `node_pool_auto_config` block it sets an empty `resource_manager_tags` map. The deployment checked with google 7.46.2 had nothing replaced or destroyed.
+
+### Removed
+
+- **Breaking:** `gke_enable_istio_addon` and `gke_istio_auth` variables, because the GKE module no longer supports the Istio add-on. Remove them from the module call, see [UPGRADING.md](UPGRADING.md).
+
+### Fixed
+
+- `gitlab_log_level` accepts its empty default, which keeps the chart's log level. Callers that left it unset no longer fail validation.
 
 ## [3.1.1] - 2026-12-04
 

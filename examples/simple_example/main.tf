@@ -14,13 +14,9 @@
  * limitations under the License.
  */
 
-provider "google" {
-  version = "~> 3.42"
-}
+provider "google" {}
 
-provider "google-beta" {
-  version = "~> 3.42"
-}
+provider "google-beta" {}
 
 module "gke-gitlab" {
   source            = "../../"

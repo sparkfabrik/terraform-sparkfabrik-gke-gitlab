@@ -441,16 +441,10 @@ variable "gke_monitoring_enabled_components" {
   default     = ["SYSTEM_COMPONENTS"]
 }
 
-variable "gke_enable_istio_addon" {
+variable "gke_enable_secret_sync" {
   type        = bool
-  description = "Enable Istio addon"
+  description = "Whether the GKE Secret Sync add-on is enabled on the cluster. It syncs Secret Manager secrets into Kubernetes Secrets."
   default     = false
-}
-
-variable "gke_istio_auth" {
-  type        = string
-  description = "The authentication type between services in Istio"
-  default     = "AUTH_MUTUAL_TLS"
 }
 
 variable "gke_sc_gitlab_backup_disk" {
@@ -1296,14 +1290,14 @@ variable "gitlab_backup_job_tolerations" {
 
 variable "gitlab_log_level" {
   type        = string
-  description = "Override the minimum log level for GitLab loggers. Valid values are either a value of 0 to 5, or the name of the log level"
+  description = "Override the minimum log level for GitLab loggers. Valid values are either a value of 0 to 5, or the name of the log level. Default to an empty string, which keeps the chart's log level."
   default     = ""
   validation {
-    condition = contains([
+    condition = var.gitlab_log_level == "" || contains([
       "0", "1", "2", "3", "4", "5",
       "debug", "info", "warn", "error", "fatal", "unknown"
     ], lower(var.gitlab_log_level))
-    error_message = "Log level must be an integer between 0-5 or a valid log level (debug, info, warn, error, fatal, unknown). Case-insensitive."
+    error_message = "Log level must be empty, an integer between 0-5 or a valid log level (debug, info, warn, error, fatal, unknown). Case-insensitive."
   }
 }
 

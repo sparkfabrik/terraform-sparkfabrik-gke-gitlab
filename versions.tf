@@ -17,11 +17,11 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = ">= 6.38.0, < 7.0.0"
+      version = ">= 7.39.0, < 9.0.0"
     }
     google-beta = {
       source  = "hashicorp/google-beta"
-      version = ">= 6.38.0, < 7.0.0"
+      version = ">= 7.39.0, < 9.0.0"
     }
     helm = {
       source  = "hashicorp/helm"
@@ -29,7 +29,7 @@ terraform {
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.10"
+      version = ">= 3.0, < 4"
     }
     kubectl = {
       source  = "alekc/kubectl"

@@ -27,6 +27,8 @@ Then perform the following commands on the root folder:
 - `terraform apply` to apply the infrastructure build
 - `terraform destroy` to destroy the built infrastructure
 
+To upgrade from 3.x to 4.0.0, follow [UPGRADING.md](UPGRADING.md).
+
 
  <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 ## Inputs
@@ -119,7 +121,7 @@ Then perform the following commands on the root folder:
 | gitlab\_kas\_hostname | Gitlab custom hostname KAS. If set, this hostname is used with domain set in domain variable (i.e. my\_kas\_hostname.example.com) | `string` | `""` | no |
 | gitlab\_kas\_request\_cpu | CPU request for the Gitlab Kas container (e.g., 300m or 1). Leave null to keep the chart default. | `string` | `null` | no |
 | gitlab\_kas\_request\_mem | Memory request for the Gitlab Kas container (e.g., 2.5G or 3Gi). Leave null to keep the chart default. | `string` | `null` | no |
-| gitlab\_log\_level | Override the minimum log level for GitLab loggers. Valid values are either a value of 0 to 5, or the name of the log level | `string` | `""` | no |
+| gitlab\_log\_level | Override the minimum log level for GitLab loggers. Valid values are either a value of 0 to 5, or the name of the log level. Default to an empty string, which keeps the chart's log level. | `string` | `""` | no |
 | gitlab\_monitoring\_allowed\_cidrs | Set the list of the allowed CIDRs for the Gitlab monitoring paths (readiness, liveness and metrics). | `list(string)` | `[]` | no |
 | gitlab\_monitoring\_restrict\_to\_pod\_subnet | Restricrt access to the Gitlab monitoring paths (readiness, liveness and metrics) to the pod cidr. If you specify the 'gitlab\_monitoring\_allowed\_cidrs' list, the pod subnet will be automatically added to the list to grant access to the probes. | `bool` | `true` | no |
 | gitlab\_namespace | Setup  the Kubernetes Namespace where to install gitlab | `string` | `"gitlab"` | no |
@@ -160,15 +162,14 @@ Then perform the following commands on the root folder:
 | gke\_enable\_backup\_agent | Whether Backup for GKE agent is enabled for this cluster. | `bool` | `false` | no |
 | gke\_enable\_cloudrun | Enable Google Cloudrun on GKE Cluster. Default false | `bool` | `false` | no |
 | gke\_enable\_image\_stream | Google Container File System (gcfs) has to be enabled for image streaming to be active. Needs image\_type to be set to COS\_CONTAINERD. | `bool` | `false` | no |
-| gke\_enable\_istio\_addon | Enable Istio addon | `bool` | `false` | no |
 | gke\_enable\_pod\_security\_policy | Enable Pod Security Policy for the cluster. Default false | `bool` | `false` | no |
 | gke\_enable\_private\_nodes | Whether nodes have internal IP addresses only (private nodes) at the cluster level. When true, the cluster defaults to private nodes; individual node pools can still opt out via `gke_node_pool_enable_private_nodes` or the `enable_private_nodes` key in `gke_additional_node_pools`. Set to false to give nodes ephemeral (public) external IPs by default. | `bool` | `true` | no |
+| gke\_enable\_secret\_sync | Whether the GKE Secret Sync add-on is enabled on the cluster. It syncs Secret Manager secrets into Kubernetes Secrets. | `bool` | `false` | no |
 | gke\_gateway\_api\_channel | Gateway API channel of the GKE cluster: CHANNEL\_STANDARD installs the standard Gateway API CRDs and enables the GKE Gateway controller, CHANNEL\_DISABLED disables it. GKE does not support the experimental channel. Default to null, which leaves the cluster setting unchanged. | `string` | `null` | no |
 | gke\_gce\_pd\_csi\_driver | Enable GCE Persistent Disk CSI Driver for GKE Cluster. Default true | `bool` | `true` | no |
 | gke\_gitaly\_pv\_labels | The GITALY Persistent Volume labels (a map of key/value pairs comma separeted) to match against when choosing a volume to bind. This is used in the PersistentVolumeClaim selector section | `map(string)` | `{}` | no |
 | gke\_google\_group\_rbac\_mail | The name of the RBAC security group for use with Google security groups in Kubernetes RBAC. Group name must be in format gke-security-groups@yourdomain.com | `string` | `"null"` | no |
 | gke\_image\_type | Define the image type of the cluster. Default COS\_CONTAINERD | `string` | `"COS_CONTAINERD"` | no |
-| gke\_istio\_auth | The authentication type between services in Istio | `string` | `"AUTH_MUTUAL_TLS"` | no |
 | gke\_location\_policy | Location policy specifies the algorithm used when scaling-up the node pool. Location policy is supported only in 1.24.1+ clusters.Supported values BALANCED or ANY. Default BALANCED | `string` | `"BALANCED"` | no |
 | gke\_machine\_type | Machine type used for the node-pool | `string` | `"n1-standard-4"` | no |
 | gke\_maintenance\_end\_time | End time for GKE maintenance window in RFC3339 format. | `string` | `"1970-01-01T04:30:00Z"` | no |
@@ -250,7 +251,8 @@ The [project factory](https://github.com/terraform-google-modules/terraform-goog
 ### Software Dependencies
 ### Terraform
 - [Terraform](https://www.terraform.io/downloads.html) 1.4 or later
-- [terraform-provider-google](https://github.com/terraform-providers/terraform-provider-google) plugin v1.8.0
+- [terraform-provider-google](https://github.com/terraform-providers/terraform-provider-google) plugin v7.39.0 or later, before v9
+- [terraform-provider-kubernetes](https://github.com/hashicorp/terraform-provider-kubernetes) plugin v3.0 or later, before v4
 
 ### Configure a Service Account
 In order to execute this module you must have a Service Account with the

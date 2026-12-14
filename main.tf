@@ -75,7 +75,7 @@ resource "random_id" "postgres_suffix" {
 # Services
 module "project_services" {
   source  = "terraform-google-modules/project-factory/google//modules/project_services"
-  version = "~> 17.1.0"
+  version = "~> 18.4"
 
   project_id                  = var.project_id
   disable_services_on_destroy = false
@@ -144,7 +144,7 @@ resource "random_id" "cloudnat_suffix" {
 
 module "cloud_nat" {
   source        = "terraform-google-modules/cloud-nat/google"
-  version       = "~> 5.4.0"
+  version       = "~> 7.1"
   project_id    = var.project_id
   region        = var.region
   router        = format("%s-router", var.project_id)
@@ -369,7 +369,7 @@ resource "google_storage_bucket_iam_binding" "gitlab_bucket_iam_binding_admin" {
 # GKE Cluster
 module "gke" {
   source  = "terraform-google-modules/kubernetes-engine/google//modules/beta-private-cluster"
-  version = "~> 37.0"
+  version = "~> 47.1"
 
   # Create an implicit dependency on service activation
   project_id = module.project_services.project_id
@@ -405,9 +405,8 @@ module "gke" {
   authenticator_security_group = var.gke_google_group_rbac_mail
   # Backup for GKE
   gke_backup_agent_config = var.gke_enable_backup_agent
-  # Istio
-  istio      = var.gke_enable_istio_addon
-  istio_auth = var.gke_istio_auth
+  # Secret Sync
+  enable_secret_sync = var.gke_enable_secret_sync
 
   cluster_autoscaling = var.gke_cluster_autoscaling
 
